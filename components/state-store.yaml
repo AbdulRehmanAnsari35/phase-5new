@@ -1,0 +1,16 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: statestore
+spec:
+  type: state.postgresql
+  version: v1
+  metadata:
+  - name: connectionString
+    value: "postgresql://admin:password@localhost:5432/phase5"
+  - name: maxOpenConns
+    value: "20"
+  - name: maxIdleConns
+    value: "5"
+  - name: connMaxLifetime
+    value: "5m"

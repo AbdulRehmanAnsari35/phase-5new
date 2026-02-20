@@ -1,0 +1,149 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.staging
+.env.production
+!/.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Test coverage
+coverage/
+.nyc_output/
+test-results/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Kubernetes secrets (should use sealed-secrets or external secrets)
+k8s/**/*-secret.yaml
+!k8s/**/*-secret.yaml.example
+
+# Terraform
+infrastructure/terraform/.terraform/
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfstate.backup
+infrastructure/terraform/.terraform.lock.hcl
+infrastructure/terraform/crash.log
+
+# Helm
+infrastructure/helm/*.tgz
+infrastructure/helm/charts/
+
+# Reports (generated)
+reports/
+!reports/.gitkeep
+
+# Database (local development)
+*.db
+*.sqlite
+*.sqlite3
+
+# Dapr
+.dapr/
+components/local.*
+
+# Certificates
+*.pem
+*.key
+*.crt
+*.cer
+
+# Private keys
+**/id_rsa
+**/id_rsa.pub
+**/id_ed25519
+**/id_ed25519.pub
+
+# Credentials
+**/.aws/credentials
+**/.kube/config
+**/.minikube/
+
+# Backup files
+*.backup
+*.bck
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# Lock files (package managers)
+*.lock
+
+# Performance logs
+logs/
+*.log
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn
+.yarn-integrity
+.pnp.*
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# Docker
+docker-compose.override.yml
+
+# Volumes
+volumes/
+
+# Secrets (never commit)
+secrets/
+**/secrets.yaml
+**/secrets.yml
+
+# Local configuration overrides
+config/localOverrides.yaml
+*.local.yaml

@@ -1,0 +1,176 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: phase5-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: phase5
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - phase5-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d phase5"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for Pub/Sub and Caching
+  redis:
+    image: redis:7-alpine
+    container_name: phase5-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - phase5-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Dapr Placement Service (for actors)
+  dapran_placement:
+    image: daprio/daprd:1.12
+    container_name: phase5-dapr-placement
+    command: ["./placement", "-id", "phase5-placement"]
+    ports:
+      - "50005:50005"
+    networks:
+      - phase5-network
+
+  # Dapr Sidecar for Task Service
+  dapr-sidecar:
+    image: daprio/daprd:1.12
+    container_name: phase5-dapr-sidecar
+    command:
+      - "./daprd"
+      - "-app-id"
+      - "phase5-system"
+      - "-dapr-http-port"
+      - "3500"
+      - "-dapr-grpc-port"
+      - "50001"
+      - "-components-path"
+      - "/components"
+      - "-placement-host-address"
+      - "phase5-placement:50005"
+    volumes:
+      - ./components:/components
+    ports:
+      - "3500:3500"
+      - "50001:50001"
+    depends_on:
+      - dapran_placement
+    networks:
+      - phase5-network
+
+  # Task Service
+  task-service:
+    build:
+      context: ./services/task-service
+      dockerfile: Dockerfile
+    container_name: phase5-task-service
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://admin:password@postgres:5432/phase5
+      REDIS_URL: redis://redis:6379
+      DAPR_HTTP_HOST: dapr-sidecar
+      DAPR_HTTP_PORT: 3500
+      DAPR_GRPC_PORT: 50001
+      DAPR_APP_ID: task-service
+      DAPR_APP_PORT: 3001
+      JWT_SECRET: dev-secret-key-change-in-production
+      LOG_LEVEL: debug
+    ports:
+      - "3001:3001"
+    depends_on:
+      - postgres
+      - redis
+      - dapr-sidecar
+    networks:
+      - phase5-network
+    volumes:
+      - ./services/task-service:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev"
+
+  # Reminder Service
+  reminder-service:
+    build:
+      context: ./services/reminder-service
+      dockerfile: Dockerfile
+    container_name: phase5-reminder-service
+    environment:
+      NODE_ENV: development
+      PORT: 3002
+      DATABASE_URL: postgresql://admin:password@postgres:5432/phase5
+      REDIS_URL: redis://redis:6379
+      DAPR_HTTP_HOST: dapr-sidecar
+      DAPR_HTTP_PORT: 3500
+      DAPR_GRPC_PORT: 50001
+      DAPR_APP_ID: reminder-service
+      DAPR_APP_PORT: 3002
+      JWT_SECRET: dev-secret-key-change-in-production
+      LOG_LEVEL: debug
+    ports:
+      - "3002:3002"
+    depends_on:
+      - postgres
+      - redis
+      - dapr-sidecar
+    networks:
+      - phase5-network
+    volumes:
+      - ./services/reminder-service:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev"
+
+  # Recurring Service
+  recurring-service:
+    build:
+      context: ./services/recurring-service
+      dockerfile: Dockerfile
+    container_name: phase5-recurring-service
+    environment:
+      NODE_ENV: development
+      PORT: 3003
+      DATABASE_URL: postgresql://admin:password@postgres:5432/phase5
+      REDIS_URL: redis://redis:6379
+      DAPR_HTTP_HOST: dapr-sidecar
+      DAPR_HTTP_PORT: 3500
+      DAPR_GRPC_PORT: 50001
+      DAPR_APP_ID: recurring-service
+      DAPR_APP_PORT: 3003
+      JWT_SECRET: dev-secret-key-change-in-production
+      LOG_LEVEL: debug
+    ports:
+      - "3003:3003"
+    depends_on:
+      - postgres
+      - redis
+      - dapr-sidecar
+    networks:
+      - phase5-network
+    volumes:
+      - ./services/recurring-service:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev"
+
+networks:
+  phase5-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:

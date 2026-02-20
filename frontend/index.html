@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phase V - Task Management Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+      :root {
+        --primary-color: #4e73df;
+        --secondary-color: #858796;
+        --success-color: #1cc88a;
+        --info-color: #36b9cc;
+        --warning-color: #f6c23e;
+        --danger-color: #e74a3b;
+        --light-color: #f8f9fc;
+        --dark-color: #5a5c69;
+      }
+      
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      
+      .navbar {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+      }
+      
+      .navbar-brand {
+        font-weight: 700;
+        color: white !important;
+      }
+      
+      .card {
+        border: none;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .card-header {
+        background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+        color: white;
+        font-weight: 700;
+        border-radius: 0.5rem 0.5rem 0 0 !important;
+      }
+      
+      .stat-card {
+        border-left: 4px solid;
+        transition: transform 0.2s;
+      }
+      
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+      
+      .stat-card.primary { border-left-color: var(--primary-color); }
+      .stat-card.success { border-left-color: var(--success-color); }
+      .stat-card.info { border-left-color: var(--info-color); }
+      .stat-card.warning { border-left-color: var(--warning-color); }
+      
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-color);
+      }
+      
+      .stat-label {
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        color: var(--secondary-color);
+        font-weight: 700;
+      }
+      
+      .task-item {
+        border-left: 4px solid;
+        margin-bottom: 1rem;
+        transition: all 0.2s;
+      }
+      
+      .task-item:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+      }
+      
+      .task-item.priority-high { border-left-color: var(--danger-color); }
+      .task-item.priority-medium { border-left-color: var(--warning-color); }
+      .task-item.priority-low { border-left-color: var(--success-color); }
+      
+      .status-badge {
+        padding: 0.35rem 0.65rem;
+        border-radius: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      
+      .status-pending { background-color: var(--warning-color); color: white; }
+      .status-in-progress { background-color: var(--info-color); color: white; }
+      .status-completed { background-color: var(--success-color); color: white; }
+      .status-cancelled { background-color: var(--secondary-color); color: white; }
+      
+      .btn-create {
+        background: linear-gradient(135deg, var(--success-color) 0%, #17a673 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+      }
+      
+      .btn-create:hover {
+        background: linear-gradient(135deg, #17a673 0%, var(--success-color) 100%);
+        color: white;
+      }
+      
+      .service-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-radius: 0.25rem;
+        margin: 0.25rem;
+        font-size: 0.875rem;
+      }
+      
+      .status-online {
+        background-color: rgba(28, 200, 138, 0.1);
+        color: var(--success-color);
+      }
+      
+      .status-offline {
+        background-color: rgba(231, 74, 59, 0.1);
+        color: var(--danger-color);
+      }
+      
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+        animation: pulse 2s infinite;
+      }
+      
+      .status-dot.online { background-color: var(--success-color); }
+      .status-dot.offline { background-color: var(--danger-color); }
+      
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+      }
+      
+      .main-content {
+        padding: 2rem 0;
+      }
+      
+      .container-fluid {
+        max-width: 1400px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

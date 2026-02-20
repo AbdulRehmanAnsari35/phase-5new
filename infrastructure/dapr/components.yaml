@@ -1,0 +1,69 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: pubsub
+  namespace: default
+spec:
+  type: pubsub.redis
+  version: v1
+  metadata:
+  - name: redisHost
+    value: "redis-master:6379"
+  - name: redisPassword
+    secretKeyRef:
+      name: redis-secret
+      key: password
+  - name: redisType
+    value: "redis"
+---
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: statestore
+  namespace: default
+spec:
+  type: state.postgresql
+  version: v1
+  metadata:
+  - name: connectionString
+    secretKeyRef:
+      name: postgres-secret
+      key: connection-string
+  - name: maxOpenConns
+    value: "20"
+  - name: maxIdleConns
+    value: "5"
+  - name: connMaxLifetime
+    value: "5m"
+---
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: cron
+  namespace: default
+spec:
+  type: bindings.cron
+  version: v1
+  metadata:
+  - name: schedule
+    value: "@every 1m"
+  - name: direction
+    value: "input"
+---
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: kafka-pubsub
+  namespace: default
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+  - name: brokers
+    value: "redpanda-0.redpanda:9092"
+  - name: authType
+    value: "none"
+  - name: consumerGroup
+    value: "phase5-services"
+  - name: publishMaxBytes
+    value: "1048576"
